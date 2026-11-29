@@ -1,0 +1,7 @@
+bin/
+bin-testes/
+documentacao/
+# Distribuir a versão usada na prova para permitir testes sem internet.
+lib/junit-platform-console-standalone-*.jar
+!lib/junit-platform-console-standalone-1.11.4.jar
+lib/*.tmp
