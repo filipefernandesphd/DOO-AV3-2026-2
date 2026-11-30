@@ -49,7 +49,7 @@ public final class Professor extends Usuario {
 
     /** {@inheritDoc} */
     @Override
-    public String obterDescricao(String prefixo) {
+    public String obterDescricao() {
         return "Professor | " + super.obterDescricao() + " | SIAPE: " + siape;
     }
 }

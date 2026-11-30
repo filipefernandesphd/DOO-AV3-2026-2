@@ -86,6 +86,17 @@ public final class Biblioteca {
                         && emprestimo.obterLivro().obterIdentificador().equals(identificador));
     }
 
+    /**
+     * Empresta um livro na data atual.
+     * @param identificadorUsuario identificador do usuário cadastrado
+     * @param identificadorLivro identificador do exemplar cadastrado
+     * @return empréstimo registrado
+     * @throws ExcecaoEmprestimo se uma regra de empréstimo for violada
+     */
+    public Emprestimo realizarEmprestimo(String identificadorUsuario, String identificadorLivro)
+            throws ExcecaoEmprestimo {
+        return realizarEmprestimo(identificadorUsuario, identificadorLivro, LocalDate.now());
+    }
 
     /**
      * Empresta um livro em uma data informada, aplicando a política do usuário.
@@ -124,6 +135,15 @@ public final class Biblioteca {
         return emprestimo;
     }
 
+    /**
+     * Devolve um livro na data atual.
+     * @param identificadorLivro identificador do exemplar
+     * @return multa individual do livro em reais
+     * @throws ExcecaoEmprestimo se o livro não estiver emprestado ou a data for inválida
+     */
+    public BigDecimal devolverLivro(String identificadorLivro) throws ExcecaoEmprestimo {
+        return devolverLivro(identificadorLivro, LocalDate.now());
+    }
 
     /**
      * Devolve um livro e calcula a multa individual por dias corridos de atraso.

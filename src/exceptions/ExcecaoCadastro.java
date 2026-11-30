@@ -1,7 +1,7 @@
 package exceptions;
 
 /** Sinaliza uma tentativa de cadastrar um identificador já utilizado. */
-public final class ExcecaoCadastro {
+public final class ExcecaoCadastro extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**

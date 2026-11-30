@@ -1,30 +1,13 @@
 # Sistema de biblioteca
 
-## AV3 de Desenvolvimento Orientado a Objetos — 30/11/2026
-
-Esta é a versão inicial da prova prática. Há quatro intervenções intencionais,
-marcadas nos fontes com `AV3`: a implementação de `Aluno` foi removida, uma
-assinatura em `Professor` foi alterada, a herança de `ExcecaoCadastro` foi
-removida e duas sobrecargas de `Biblioteca` foram retiradas. **A versão inicial
-não compila.** Reconstrua os trechos conforme o enunciado impresso, preservando
-as regras de negócio e os demais arquivos.
-
-A prova tem quatro questões com cinco alternativas cada, sendo apenas uma
-verdadeira. Para cada questão, marque a alternativa na folha de respostas e
-implemente a correção correspondente. **Entregue a folha de respostas
-preenchida e assinada e o sistema implementado**, conforme as instruções
-do caderno. A única fonte de consulta permitida é este projeto no computador.
-
-Não modifique `testes/` nem `testar.sh`. Após resolver as quatro questões,
-execute `sh testar.sh`; os
-23 testes existentes devem passar. Para executar os testes sem internet,
-o arquivo `lib/junit-platform-console-standalone-1.11.4.jar` deve estar
-incluído na pasta `lib/` do material distribuído. O roteiro não faz download
-quando esse arquivo já está presente. No laboratório, use JDK 17 ou superior
-e um terminal com `sh` (Linux/macOS ou Git Bash no Windows), com `java` e
-`javac` disponíveis.
-
 Aplicação Java de terminal para o administrador cadastrar usuários e livros, registrar empréstimos e devoluções, consultar disponibilidades e listar empréstimos ativos. Cada livro representa um único exemplar físico. Os dados ficam somente na memória e são descartados ao encerrar o programa; não há banco de dados, frameworks na aplicação. Os testes utilizam JUnit 5.
+
+## Gabarito
+
+* **Questão 1**: C
+* **Questão 2**: E
+* **Questão 3**: B
+* **Questão 4**: D
 
 ## Requisitos e execução
 
@@ -57,10 +40,10 @@ Primeiro cadastre um usuário e um livro. No cadastro de usuário, escolha `1` p
 Empréstimos e devoluções pelo menu usam a data atual do computador. Os prazos e atrasos são contados em dias corridos, incluindo fins de semana e feriados:
 
 | Categoria | Limite de livros simultâneos | Prazo de devolução | Multa diária por livro |
-| --- | --- | --- | --- |
-| Aluno | 3 | 7 dias | R$ 1,00 |
-| Professor | 5 | 15 dias | R$ 0,50 |
-| TAE | 4 | 10 dias | R$ 0,75 |
+| --------- | ----------------------------- | -------------------- | ----------------------- |
+| Aluno     | 3                             | 7 dias               | R$ 1,00                 |
+| Professor | 5                             | 15 dias              | R$ 0,50                 |
+| TAE       | 4                             | 10 dias              | R$ 0,75                 |
 
 A multa é calculada por livro: `dias de atraso × multa diária da categoria`. Devolver na data prevista ou antes dela não gera multa. Valores monetários utilizam `BigDecimal`. Um livro devolvido fica disponível novamente, e a vaga no limite do usuário é liberada; o registro anterior permanece na memória até o encerramento da sessão.
 
@@ -70,14 +53,14 @@ Classes seguem PascalCase, métodos e variáveis seguem camelCase, e constantes 
 
 ## Organização e orientação a objetos
 
-| Local | Responsabilidade |
-| --- | --- |
-| `src/App.java` | Iniciar a aplicação |
-| `src/model` | Entidades, coleções em memória e regras de negócio em `Biblioteca` |
-| `src/controller` | Interpretar os comandos e coordenar modelo e visão |
-| `src/view` | Ler o terminal e apresentar mensagens, datas e valores |
-| `src/exceptions` | Exceções personalizadas de cadastro e empréstimo |
-| `testes` | Testes unitários e testes de interação com terminal simulado |
+| Local              | Responsabilidade                                                         |
+| ------------------ | ------------------------------------------------------------------------ |
+| `src/App.java`   | Iniciar a aplicação                                                    |
+| `src/model`      | Entidades, coleções em memória e regras de negócio em `Biblioteca` |
+| `src/controller` | Interpretar os comandos e coordenar modelo e visão                      |
+| `src/view`       | Ler o terminal e apresentar mensagens, datas e valores                   |
+| `src/exceptions` | Exceções personalizadas de cadastro e empréstimo                      |
+| `testes`         | Testes unitários e testes de interação com terminal simulado          |
 
 `Usuario` é uma classe abstrata com métodos concretos para os dados comuns e métodos abstratos para as políticas de empréstimo. `Aluno`, `Professor` e `Tae` usam herança e sobrescrita; o modelo aplica essas regras por polimorfismo, sem verificar a categoria para calcular prazo, limite ou multa. A interface `IPoliticaEmprestimo` contém somente métodos abstratos.
 
@@ -85,7 +68,7 @@ Os atributos são privados; identificadores e dados de cadastro são `final`. As
 
 ## Testes
 
-Os testes usam JUnit 5. Execute o roteiro abaixo em um terminal com `sh` para compilar com todos os avisos habilitados e executar os testes. O JUnit Platform Console Standalone 1.11.4 está em `lib/` e é reutilizado sem acesso à internet. Se o arquivo estiver ausente durante a prova, avise o professor; o roteiro tenta baixá-lo com `curl` somente quando não o encontra:
+Os testes usam JUnit 5. Em macOS ou Linux, execute o roteiro abaixo para compilar com todos os avisos habilitados e executar os testes. Na primeira execução, o roteiro utiliza `curl` e acesso à internet para baixar o JUnit Platform Console Standalone 1.11.4 para `lib`; as próximas execuções reutilizam o arquivo:
 
 ```sh
 sh testar.sh
