@@ -49,7 +49,6 @@ public final class Professor extends Usuario {
 
     /** {@inheritDoc} */
     @Override
-    // AV3 - Questão 2: a assinatura abaixo foi alterada intencionalmente.
     public String obterDescricao(String prefixo) {
         return "Professor | " + super.obterDescricao() + " | SIAPE: " + siape;
     }

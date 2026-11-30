@@ -86,7 +86,6 @@ public final class Biblioteca {
                         && emprestimo.obterLivro().obterIdentificador().equals(identificador));
     }
 
-    // AV3 - Questão 4: a sobrecarga de realizarEmprestimo sem data foi removida.
 
     /**
      * Empresta um livro em uma data informada, aplicando a política do usuário.
@@ -125,7 +124,6 @@ public final class Biblioteca {
         return emprestimo;
     }
 
-    // AV3 - Questão 4: a sobrecarga de devolverLivro sem data foi removida.
 
     /**
      * Devolve um livro e calcula a multa individual por dias corridos de atraso.
