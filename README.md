@@ -74,7 +74,9 @@ Os testes usam JUnit 5. Em macOS ou Linux, execute o roteiro abaixo para compila
 sh testar.sh
 ```
 
-O roteiro verifica cadastros, duplicidade, campos obrigatórios, as três políticas, limites simultâneos, prazos, multas individuais, datas inválidas, disponibilidade, novo empréstimo após devolução, proteção das coleções e as opções do menu. Também verifica a recuperação após entradas inválidas e o encerramento da entrada. Qualquer falha produz um código de saída diferente de zero.
+O roteiro compila e executa separadamente os testes das quatro questões da AV3. Para cada questão, informa `PASSOU` ou `FALHOU` e indica se a falha ocorreu na compilação ou nos testes. Para avaliar só uma questão, passe seu número, como em `sh testar.sh 3`.
+
+Depois que as quatro questões passam, o roteiro executa os 23 testes gerais. Eles cobrem cadastros, políticas de empréstimo, devoluções, multas e fluxos do menu. Qualquer falha produz um código de saída diferente de zero.
 
 Para gerar a documentação Javadoc das classes da aplicação:
 

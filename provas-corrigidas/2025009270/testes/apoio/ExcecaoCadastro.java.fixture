@@ -1,0 +1,10 @@
+package exceptions;
+
+/** Contrato de cadastro usado para compilar Biblioteca isoladamente na questão 4. */
+public final class ExcecaoCadastro extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    public ExcecaoCadastro(String mensagem) {
+        super(mensagem);
+    }
+}
